@@ -14,4 +14,6 @@ GNU=dict(no=r'^Rechnung # (\S+) vom',date=r'^Rechnung # \S+ vom (\S+)',delivery_
  seller=r'^\s{0,12}(\S.*?) +● ',saddr=r'● +(.+?) +● +(\d{5}) (.+?) {2,}',buyer=r'● +\d{5} .+\n\s+(\S.*?)(?: {2,}.*)?\n',baddr=r'● +\d{5} .+\n(?:.*\n){1,4}?\s{2,8}(\S.*\d)(?: {2,}.*)?\n(?:.*\n){0,3}?\s{2,8}(\d{5}) (.+)\n',
  start='#  ',end='Summe netto',wrapped=True,line=r'^(?P<qty>'+N+r') {2,}(?P<name>\S.*?) {2,}(?P<rate>\d+)% +(?P<price>'+N+r') € +(?P<net>'+N+r') €\s*$',net=r'Summe netto: ('+N+')',vattotal=r'Zuzügl\. USt: ('+N+')',gross=r'Summe inkl\. USt: ('+N+')')
 ALL=dict(viewer=VIEWER,viewer2=VIEWER2,gnu=GNU); MARK=dict(viewer='Positionsdaten',viewer2='Stylesheet zur Lesbarmachung',gnu='Powered by GnuAccounting')
+# files whose text I had looked at while writing the templates, although no template is based on them
+LOOKED=tuple(p+n+'.pdf' for p in ('EN16931_','zugferd_2p0_EN16931_') for n in ('Rabatte','Reisekostenabrechnung','Elektron'))
 DEV=('EN16931_Einfach.pdf','zugferd_2p0_BASIC_Taxifahrt.pdf','zugferd_2p0_BASIC_Einfach.pdf','MustangGnuaccountingBeispielRE-20140522_501.pdf')

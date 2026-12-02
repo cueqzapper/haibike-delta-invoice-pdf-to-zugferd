@@ -5,7 +5,7 @@ logging.disable(50); H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=
 import einv,facturx
 from decimal import Decimal as D
 from lxml import etree
-from layouts_corpus import ALL,MARK,DEV
+from layouts_corpus import ALL,MARK,DEV,LOOKED
 einv.vat_ok=lambda v:True; seen=set(); C=collections.Counter(); wrong=[]; v=len(sys.argv)>2
 for f in sorted(glob.glob(sys.argv[1]+'/**/*.pdf',recursive=True)):
     h=hashlib.sha256(open(f,'rb').read()).hexdigest()
@@ -15,7 +15,7 @@ for f in sorted(glob.glob(sys.argv[1]+'/**/*.pdf',recursive=True)):
     except Exception: continue
     t=einv.text(f); k=next((k for k in ALL if MARK[k] in t),None)
     if not k: C['other layout, no template']+=1; continue
-    g='dev' if os.path.basename(f) in DEV else 'unseen'
+    b=os.path.basename(f); g='template file' if b in DEV else 'looked at' if b in LOOKED else 'other'
     try: d=einv.check(einv.parse(t,ALL[k]))
     except einv.Hold as e: C[k,g,'held']+=1; v and print('held',k,os.path.basename(f),'|',e); continue
     q=lambda *n:x.xpath('//'+'/'.join(f'*[local-name()="{i}"]' for i in n)+'/text()')

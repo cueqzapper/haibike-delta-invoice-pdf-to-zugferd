@@ -38,17 +38,19 @@ The 120 issued files also passed veraPDF 1.30.4 (`verapdf -f 3b tests/out/*_zf.p
 The official rules alone are not enough: the last test line shows that they accept an invoice whose VAT is 0.50 EUR too high when the totals match it.
 
 ### Layouts by other people
-The [ZUGFeRD corpus](https://github.com/ZUGFeRD/corpus) (commit 02d4b56) has PDFs with the correct data embedded. I wrote three templates from four of its files and then read every other file with those three layouts:
+The [ZUGFeRD corpus](https://github.com/ZUGFeRD/corpus) (commit 02d4b56) has PDFs with the correct data embedded. I wrote three templates from four of its files and then read the other files with those three layouts:
 
     python tests/test_corpus.py path/to/corpus v
 
-| Unseen files with a template | Count |
+| Other files with those layouts | Count |
 |---|---|
 | read, and number, dates, seller, buyer city, lines and totals equal to the embedded data | 6 |
-| held | 59 |
+| held | 53 |
 | read wrongly | 0 |
 
-25 of the 59 are credit notes, discounts and similar cases that are refused on purpose. 19 have no plain invoice number line as in the template (other document types, for example). The other 15 are small layout differences such as an extra address line. One of the four files used for writing the templates is held too. 79 more files have layouts without a template and were not tried. The corpus uses invented VAT IDs, so this test switches the VAT ID check digit off.
+This is not a strict blind test. I ran the corpus several times while improving the reader. Six more files, whose text I had looked at while writing the templates, are counted separately (all six held). Item names and the payee are not compared.
+
+23 of the 53 are credit notes, discounts and similar cases that are refused on purpose. 17 have no plain invoice number line as in the template (other document types, for example). The other 13 are mostly small layout differences such as an extra address line. One of the four files used for writing the templates is held too. 79 more files have layouts without a template and were not tried. The corpus uses invented VAT IDs, so this test switches the VAT ID check digit off.
 
 So a template covers the plain invoices of one layout and little else. Expect to adjust it with several real examples.
 
