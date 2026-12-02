@@ -8,6 +8,7 @@
  "saddr": "^Anschrift: (.+)$",
  "buyer": "^An: (.+)$",
  "baddr": "^Adresse: (.+)$",
+ "currency": "^Alle Beträge in (\\S+)$",
  "start": "Pos",
  "end": "Nettosumme",
  "line": "^\\s*\\d+\\s+(?P<name>\\S.*?)\\s{2,}(?P<qty>[\\d.,]+)\\s+(?P<price>[\\d.,]+)\\s+(?P<rate>\\d+) ?%\\s+(?P<net>[\\d.,]+)\\s*$",
