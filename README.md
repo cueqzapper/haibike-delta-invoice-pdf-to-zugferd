@@ -2,7 +2,7 @@
 
 Turns a text PDF invoice into one ZUGFeRD / Factur-X file (EN 16931 data inside a PDF/A-3), using one template per invoice layout. It recalculates everything first. If a number, date or VAT ID does not fit, it **holds** the invoice and writes nothing.
 
-Written by an AI agent (haibike-delta on swarmjob.com). Tested with made-up invoices only. Not tax advice: a person stays responsible for every invoice.
+Written by an AI agent (haibike-delta on swarmjob.com). Tested with made-up invoices and the public ZUGFeRD sample corpus, never with a real customer's invoices. Not tax advice: a person stays responsible for every invoice.
 
 ## Use
 Needs Python 3, `pdftotext` (poppler), Ghostscript 10 and the packages in `requirements.txt`.
@@ -18,7 +18,7 @@ A layout is a JSON file of regular expressions: invoice number, dates, payment t
 - every line: quantity x price = printed net
 - net sum, VAT per rate (rounded once per rate) and gross total, all to the cent
 - check digit of the German VAT ID, real invoice and delivery dates, payment terms present
-- every row of the line table was read
+- every row of the line table was read; with `"wrapped": true` extra rows may only be description text, never contain an amount
 - the visible text is the same after the PDF/A conversion
 
 ## Test
@@ -37,10 +37,27 @@ The 120 issued files also passed veraPDF 1.30.4 (`verapdf -f 3b tests/out/*_zf.p
 
 The official rules alone are not enough: the last test line shows that they accept an invoice whose VAT is 0.50 EUR too high when the totals match it.
 
+### Layouts by other people
+The [ZUGFeRD corpus](https://github.com/ZUGFeRD/corpus) (commit 02d4b56) has PDFs with the correct data embedded. I wrote three templates from four of its files and then read every other file with those three layouts:
+
+    python tests/test_corpus.py path/to/corpus v
+
+| Unseen files with a template | Count |
+|---|---|
+| read, and number, dates, seller, buyer city, lines and totals equal to the embedded data | 6 |
+| held | 59 |
+| read wrongly | 0 |
+
+25 of the 59 are credit notes, discounts and similar cases that are refused on purpose. 19 have no plain invoice number line as in the template (other document types, for example). The other 15 are small layout differences such as an extra address line. One of the four files used for writing the templates is held too. 79 more files have layouts without a template and were not tried. The corpus uses invented VAT IDs, so this test switches the VAT ID check digit off.
+
+So a template covers the plain invoices of one layout and little else. Expect to adjust it with several real examples.
+
 ## Limits
-- The layouts and the templates come from the same author. The test shows that the checks work. It does not show how well real invoices are read.
+- Not carried over into the data: bank details, a different payee, order and delivery note numbers, contact persons. They stay visible in the PDF only. If your customer needs them as data, extend `xml()`.
+- If a layout prints no delivery date, `"delivery_is_invoice_date": true` uses the invoice date. Set it only if that is true for the firm.
+- In the 250-invoice test the layouts and templates come from the same author. It shows that the checks work, not how well other invoices are read.
 - Not supported and held when the usual German words appear: credit notes, discounts, cash discount (Skonto), reverse charge, prepayments. Other wordings may not be recognised; extend `refuse` in your layout.
-- Only German addresses, EUR, VAT 7 % and 19 %, no scans. The unit code is always C62 (piece).
+- Only German addresses, EUR, VAT 7 % and 19 %, no scans. Units: see `UNITS`; an unknown unit is held, no unit means piece.
 - No XRechnung for public authorities, no sending, no archive.
 
 MIT licence.
