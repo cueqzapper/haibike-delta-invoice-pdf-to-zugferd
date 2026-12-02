@@ -1,0 +1,17 @@
+{
+ "no": "^Rechnungsnummer: (\\S+)",
+ "date": "^Rechnungsdatum: (\\d\\d\\.\\d\\d\\.\\d{4})",
+ "delivery": "^Leistungsdatum: (\\S+)",
+ "terms": "^Zahlung: (.+)$",
+ "vat": "USt-IdNr\\.: (\\S+)",
+ "seller": "^Absender: (.+)$",
+ "saddr": "^Anschrift: (.+)$",
+ "buyer": "^An: (.+)$",
+ "baddr": "^Adresse: (.+)$",
+ "start": "Pos",
+ "end": "Nettosumme",
+ "line": "^\\s*\\d+\\s+(?P<name>\\S.*?)\\s{2,}(?P<qty>[\\d.,]+)\\s+(?P<price>[\\d.,]+)\\s+(?P<rate>\\d+) ?%\\s+(?P<net>[\\d.,]+)\\s*$",
+ "net": "Nettosumme\\s+([\\d.,]+)",
+ "vatline": "zzgl\\. (\\d+) ?% USt\\s+([\\d.,]+)",
+ "gross": "Gesamtbetrag\\s+([\\d.,]+)"
+}
